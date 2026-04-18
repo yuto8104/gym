@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINA GYM & WELLNESS | 見学・体験予約</title>
+  <meta name="description" content="LUMINA GYM & WELLNESS 横浜店の見学・体験予約ページです。" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      color: #191919;
+      background: #f7f7f5;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .header-inner {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #ddd;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 44vh;
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      color: #fff;
+      background: #111;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1080px, 92%);
+      margin: 0 auto;
+      padding: 84px 0 50px;
+    }
+
+    .hero-inner h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    .hero-inner p {
+      margin: 0;
+      max-width: 640px;
+      color: #ececec;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+    }
+
+    p {
+      color: #666;
+      margin: 0 0 20px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #f3efe4;
+      color: #4a4036;
+      border: 1px solid #ead9b7;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      font: inherit;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 14px 16px;
+      border: 1px solid #d8d8d2;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #d8aa22;
+      box-shadow: 0 0 0 4px rgba(216,170,34,0.12);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      margin-top: 6px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f6f1e6;
+      border: 1px solid #ead9b7;
+      color: #40372f;
+      white-space: pre-line;
+    }
+
+    .side-image {
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .side-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .list {
+      padding-left: 1.1em;
+      color: #555;
+      margin: 0;
+    }
+
+    .list li + li {
+      margin-top: 8px;
+    }
+
+    .booking-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .booking-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: #faf8f2;
+      border: 1px solid #ebe2cf;
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .booking-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .status-booked {
+      background: #fff0cf;
+      color: #946600;
+      border: 1px solid #efd28b;
+    }
+
+    .status-done {
+      background: #e7f7ec;
+      color: #2f7a45;
+      border: 1px solid #b7e0c2;
+    }
+
+    .booking-meta {
+      display: grid;
+      gap: 6px;
+      color: #4f443a;
+    }
+
+    .booking-meta strong {
+      display: inline-block;
+      min-width: 88px;
+    }
+
+    .time-text {
+      margin-top: 8px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .complete-btn {
+      margin-top: 14px;
+      width: auto;
+      min-width: 160px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 999px;
+      background: #d8aa22;
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-text {
+      color: #777;
+      margin: 0;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner,
+      .container,
+      .hero-inner {
+        width: 94%;
+      }
+
+      .header-inner {
+        min-height: auto;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .back-link,
+      .submit-btn,
+      .complete-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="brand">LUMINA GYM & WELLNESS</div>
+      <a href="/gym.html" class="back-link">← サイトへ戻る</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="/counseling.png" alt="カウンセリング風景" />
+    <div class="hero-inner">
+      <h1>見学・体験予約</h1>
+      <p>
+        施設見学、初回体験、入会相談をWebから受け付けています。<br>
+        まずは雰囲気を見てから決めたい方も歓迎です。
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>予約フォーム</h2>
+          <p>必要事項を入力して送信してください。店舗側で確認後、予約一覧にも反映されます。</p>
+
+          <div class="chips">
+            <span class="chip">見学予約OK</span>
+            <span class="chip">初回体験OK</span>
+            <span class="chip">入会相談OK</span>
+          </div>
+
+          <form id="bookingForm" style="margin-top: 22px;">
+            <div class="form-group">
+              <label for="name">お名前</label>
+              <input type="text" id="name" name="name" placeholder="例: 山田 太郎" required />
+            </div>
+
+            <div class="form-group">
+              <label for="date">ご希望日</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="time">ご希望時間</label>
+              <input type="time" id="time" name="time" required />
+            </div>
+
+            <div class="form-group">
+              <label for="course">予約内容</label>
+              <select id="course" name="course" required>
+                <option value="">選択してください</option>
+                <option value="施設見学">施設見学</option>
+                <option value="初回体験">初回体験</option>
+                <option value="入会相談">入会相談</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="note">備考</label>
+              <textarea id="note" name="note" placeholder="相談したいこと、運動歴など"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">予約を送信する</button>
+          </form>
+
+          <div id="result" class="result">まだ予約は送信していません。</div>
+        </section>
+
+        <section class="card">
+          <h2>予約一覧</h2>
+          <p>このセッション中に送信された予約を表示します。</p>
+          <div id="bookingList" class="booking-list">
+            <p class="empty-text">まだ予約はありません。</p>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <div class="side-image">
+            <img src="/locker.png" alt="ロッカーエリア" />
+          </div>
+          <h2>ご来店時の流れ</h2>
+          <ul class="list">
+            <li>受付にてご予約内容を確認します。</li>
+            <li>ご希望に応じて施設案内、見学、体験、入会相談を行います。</li>
+            <li>ロッカーや付帯設備もあわせてご案内します。</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="side-image">
+            <img src="/bath.png" alt="大浴場" />
+          </div>
+          <h2>横浜店の特徴</h2>
+          <ul class="list">
+            <li>広いトレーニングエリア</li>
+            <li>ロッカー完備</li>
+            <li>大浴場あり</li>
+            <li>初心者でも相談しやすいカウンセリング導線</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bookingForm = document.getElementById("bookingForm");
+    const result = document.getElementById("result");
+    const bookingList = document.getElementById("bookingList");
+
+    function createBookingCard(booking) {
+      const statusClass =
+        booking.status === "来店完了" ? "status-done" : "status-booked";
+
+      return `
+        <div class="booking-item">
+          <div class="booking-top">
+            <div class="booking-title">${booking.name} / ${booking.course}</div>
+            <span class="status-badge ${statusClass}">${booking.status}</span>
+          </div>
+
+          <div class="booking-meta">
+            <div><strong>ID</strong> ${booking.id}</div>
+            <div><strong>ご希望日</strong> ${booking.date}</div>
+            <div><strong>ご希望時間</strong> ${booking.time}</div>
+            <div><strong>備考</strong> ${booking.note || "なし"}</div>
+          </div>
+
+          <div class="time-text">受付時刻: ${booking.createdAt}</div>
+
+          ${
+            booking.status !== "来店完了"
+              ? `<button class="complete-btn" onclick="completeBooking(${booking.id})">来店完了にする</button>`
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function renderBookings(bookings) {
+      if (!bookings.length) {
+        bookingList.innerHTML = '<p class="empty-text">まだ予約はありません。</p>';
+        return;
+      }
+
+      const sortedBookings = [...bookings].sort((a, b) => b.id - a.id);
+      bookingList.innerHTML = sortedBookings.map(createBookingCard).join("");
+    }
+
+    async function loadBookings() {
+      try {
+        const response = await fetch("/bookings");
+        const json = await response.json();
+
+        if (!json.success) {
+          bookingList.innerHTML = '<p class="empty-text">予約一覧の取得に失敗しました。</p>';
+          return;
+        }
+
+        renderBookings(json.bookings);
+      } catch (error) {
+        bookingList.innerHTML = '<p class="empty-text">予約一覧の取得に失敗しました。</p>';
+      }
+    }
+
+    async function completeBooking(bookingId) {
+      try {
+        const response = await fetch(`/bookings/${bookingId}/complete`, {
+          method: "PATCH"
+        });
+
+        const json = await response.json();
+
+        if (!response.ok) {
+          alert(json.message || "更新に失敗しました。");
+          return;
+        }
+
+        loadBookings();
+      } catch (error) {
+        alert("通信エラーが発生しました。");
+      }
+    }
+
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(bookingForm);
+      const data = {
+        name: formData.get("name"),
+        date: formData.get("date"),
+        time: formData.get("time"),
+        course: formData.get("course"),
+        note: formData.get("note")
+      };
+
+      try {
+        const response = await fetch("/booking", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const json = await response.json();
+
+        if (!response.ok) {
+          result.textContent = `送信失敗: ${json.message}`;
+          return;
+        }
+
+        result.textContent =
+`予約完了
+お名前: ${json.booking.name}
+ご希望日: ${json.booking.date}
+ご希望時間: ${json.booking.time}
+予約内容: ${json.booking.course}
+備考: ${json.booking.note || "なし"}`;
+
+        bookingForm.reset();
+        loadBookings();
+      } catch (error) {
+        result.textContent = "通信エラーが発生しました。";
+      }
+    });
+
+    loadBookings();
+  </script>
+</body>
+</html>
